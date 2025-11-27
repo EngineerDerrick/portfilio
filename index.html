@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DERRICK MANG'OLI | Software Developer Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: url('bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+      transition: all 0.3s ease;
+    }
+    .dark-mode {
+      background: #1a1a1a;
+      color: #f0f0f0;
+    }
+    .overlay {
+      background-color: rgba(255, 255, 255, 0.9);
+      padding-bottom: 60px;
+    }
+    .dark-mode .overlay {
+      background-color: rgba(0, 0, 0, 0.9);
+    }
+    header {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      padding: 100px 20px 100px;
+      text-align: center;
+      border-bottom-left-radius: 60px;
+      border-bottom-right-radius: 60px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    .profile-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 8px solid #fff;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -90px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+    .extra-img {
+      width: 100%;
+      max-width: 250px;
+      margin: 40px auto;
+      display: block;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+    .container {
+      max-width: 1100px;
+      margin: 100px auto 40px;
+      padding: 20px;
+    }
+    .section {
+      margin: 60px 0;
+    }
+    .card {
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+    .dark-mode .card {
+      background-color: rgba(30, 30, 30, 0.95);
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      background-color: #e0f7fa;
+    }
+    h2 {
+      color: #004466;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+    .dark-mode h2 {
+      color: #66ccff;
+    }
+    .experience-grid, .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px 20px;
+    }
+    .skills-grid li {
+      list-style-type: disc;
+      margin-left: 20px;
+    }
+    .project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  background: #f8f9fa;
+  border: 1px solid #ccc;
+  border-radius: 0;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding-bottom: 10px;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.project-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.project-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+}
+
+.project-info a {
+  text-decoration: none;
+  font-weight: bold;
+  color: #004466;
+}
+
+.view-btn {
+  border: none;
+  background: none;
+  color: #004466;
+  padding: 6px 10px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background 0.3s, color 0.3s;
+}
+
+.view-btn:hover {
+  background: #004466;
+  color: white;
+}
+
+    button, .view-btn,  .contact-btn {
+      border-radius: 0 !important;
+      background: none !important;
+      color: #004466;
+      border: 2px solid #004466;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s ease;
+    }
+     .cv-download {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: 2px solid #00796B;
+      color: #00796B;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      background: none;
+      transition: 0.3s;
+    }
+    button:hover, .view-btn:hover, .cv-download:hover, .contact-btn:hover {
+      background-color: #004466 !important;
+      color: #fff !important;
+    }
+    .toggle-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #004466 !important;
+      color: white !important;
+      padding: 12px 22px;
+      border-radius: 30px !important;
+      z-index: 999;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .whatsapp-icon {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+    .whatsapp-icon img {
+      width: 50px;
+      height: 50px;
+    }
+    #backToTop {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      background: #004466;
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      z-index: 1000;
+      display: none;
+      font-weight: bold;
+    }
+    .connect-float {
+      position: fixed;
+      bottom: 80px;
+      left: 20px;
+      background: #ff6f61;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+    .connect-float:hover {
+      background: #ff3b2e;
+    }
+    footer {
+      background-color: #004466;
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 60px;
+      border-top-left-radius: 50px;
+      border-top-right-radius: 50px;
+    }
+    .contact-icons a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 20px;
+    }
+    @media (max-width: 600px) {
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+      .skills-grid,
+      .experience-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="toggle-btn" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+
+  <!-- Floating Let's Connect -->
+  <a href="mailto:derrickmangoli@example.com?subject=Let's Connect" class="connect-float">Let’s Connect</a>
+
+  <div class="whatsapp-icon">
+    <a href="https://wa.me/254790136350" target="_blank" >
+      <img src="https://cdn-icons-png.flaticon.com/512/124/124034.png" alt="WhatsApp">
+    </a>
+  </div>
+
+  <div class="overlay">
+    <header>
+      <h1>DERRICK MANG"OLI</h1>
+      <p>Software Developer |  ICT Facilitator | Programmer</p>
+      <img src="images/dev2.jpeg" alt="dero's Profile" class="profile-img">
+    </header>
+
+    <div class="container">
+      <div class="section card">
+        <h2>About Me</h2>
+        <p>Hello! I'm Derrick Mang'oli, a passionate Software Developer  based in Nairobi, Kenya. I specialize in full-stack web development and ICT training. With hands-on experience in  building digital solutions, I enjoy bringing ideas to life through code and visuals.</p>
+      </div>
+
+      <div class="section card">
+        <h2>Education</h2>
+        <p><strong>Institute of software technologies</strong><br>Diploma in Software Development</p>
+      </div>
+
+      <div class="section card">
+        <h2>Experience</h2>
+        <div class="experience-grid">
+          <div>• ICT Facilitator – Bokoli School</div>
+        </div>
+      </div>
+
+      <div class="section card">
+        <h2>Skills</h2>
+        <ul class="skills-grid">
+          <li>Languages: JavaScript</li>
+          <li>Frontend: React.js, HTML5, CSS3, Bootstrap</li>
+          <li>Backend: Node.js, MongoDB, MySQL</li>
+        
+        </ul>
+      </div>
+
+      <!-- Projects Section -->
+<div class="section card">
+  <h2>Projects</h2>
+  <div class="project-grid">
+   
+    <div class="project-card">
+      <img src="images/e-commerce-order-management-system.png" alt="Project 2">
+      <div class="project-info">
+        <a href="#">flutter  mobile app project</a>
+        <button class="view-btn">View</button>
+      </div>
+    </div>
+    
+    <div class="project-card">
+      <img src="images/student.png" alt="Project 4">
+      <div class="project-info">
+        <a href="https://5695df81bab7.ngrok-free.app" target="_blank">
+    <button class="view-btn">View</button>
+  </a>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+      <img src="images/dev.jpeg" alt="der working" class="extra-img">
+
+      <div class="section card">
+        <h2>Contact</h2>
+        <p><strong>Email:</strong> <a href="mailto:derrickmangoli@example.com">derrickmangoli@gmail.com</a></p>
+        <p><strong>Phone:</strong> +254 790136350</p>
+        <p><strong>Location:</strong> Nairobi, Kenya</p>
+        <a href="assests/Derick Mang cv.pdf" class="cv-download" download>Download CV</a>
+        <br>
+        
+      </div>
+    </div>
+
+    <footer>
+     
+      <p>&copy; 2025 Derrick Mang'oli. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button id="backToTop" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">↑ Top</button>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+    window.onscroll = function () {
+      const btn = document.getElementById("backToTop");
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        btn.style.display = "block";
+      } else {
+        btn.style.display = "none";
+      }
+    };
+  </script>
+</body>
+</html>
